@@ -6,6 +6,10 @@
 
 One razor-sharp line, 71 characters, that gets you out of a pointless meeting: being double-booked with the meeting about why we have too many meetings. The program writes it to `/output/entry.txt`, exactly the same bytes on every run.
 
+## Why it works
+
+The excuse folds back on itself: the only meeting important enough to skip a meeting is the meeting about meetings. Everyone who has sat through a status update about scheduling more status updates recognises the loop instantly — and the line is short enough to drop into a chat message without a second sentence.
+
 ## Run it
 
 ```sh

@@ -10,20 +10,26 @@ import os
 
 EXCUSE = "I'm double-booked with the meeting about why we have too many meetings."
 
+OUTPUT_NAME = "entry.txt"
+
+
+def write_entry(directory):
+    """Write the excuse to <directory>/entry.txt, creating it if needed."""
+    os.makedirs(directory, exist_ok=True)
+    with open(os.path.join(directory, OUTPUT_NAME), "w", encoding="utf-8") as f:
+        f.write(EXCUSE)
+
 
 def main():
+    # The harness may point output at $MAKEFUN_OUTPUT_DIR; the rules
+    # name /output/entry.txt as the entry's home. Write to the
+    # harness directory first, then leave a copy at /output too —
+    # but never let the extra copy fail the run.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
-    # The rules name /output/entry.txt as the entry's home. If the
-    # harness points output elsewhere, leave a copy there too — but
-    # never let that extra write fail the run.
+    write_entry(out_dir)
     if os.path.abspath(out_dir) != "/output":
         try:
-            os.makedirs("/output", exist_ok=True)
-            with open("/output/entry.txt", "w", encoding="utf-8") as f:
-                f.write(EXCUSE)
+            write_entry("/output")
         except OSError:
             pass
 
